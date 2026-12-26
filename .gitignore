@@ -1,0 +1,34 @@
+# Environment
+.venv/
+venv/
+.env
+.env.*
+!.env.example
+
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# IDE
+.vscode/
+.idea/
+
+# Assistant and agent workspace files
+.agents/
+.claude/
+
+# Local databases
+*.db
+*.sqlite
+*.sqlite3
+
+# Generated or downloaded assets
+vectorstore/
+data/__pycache__/
+
+# Secrets and certificates
+*.pem
+*.key

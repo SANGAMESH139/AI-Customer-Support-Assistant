@@ -1,0 +1,35 @@
+﻿# Company Customer Support FAQ
+
+## Account Management
+
+Q: How can I reset my account password?
+A: Visit the login page and click Forgot Password. Enter your registered email address. You will receive a password reset link. Follow the instructions to create a new password.
+
+Q: How can I update my registered email address?
+A: Log in to your account, navigate to Account Settings, select Email Address, enter your new email address, and complete email verification.
+
+## Orders
+
+Q: How can I track my order?
+A: Log in to your account and navigate to My Orders. Select the order you want to track to view its current status.
+
+Q: Can I cancel my order?
+A: Orders can be cancelled before they are shipped. Visit My Orders, select the order, and click Cancel Order if the option is available.
+
+## Payments
+
+Q: What payment methods are accepted?
+A: Customers can pay using supported credit cards, debit cards, UPI, and other payment methods displayed during checkout.
+
+Q: What should I do if my payment fails?
+A: Check your bank balance and payment details. If money was deducted but the order was not confirmed, contact customer support with your transaction details.
+
+## Refunds
+
+Q: How long does a refund take?
+A: Refund processing times depend on the payment method and banking provider. Contact customer support if your refund is delayed.
+
+## Customer Support
+
+Q: How can I contact customer support?
+A: You can contact our customer support team through the Help or Contact Us section of our website.
