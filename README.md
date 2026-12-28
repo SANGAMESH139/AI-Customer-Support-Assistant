@@ -2,6 +2,22 @@
 
 A RAG-powered customer support chatbot built with Streamlit, FastAPI, LangChain, Google Gemini, FAISS, and SQLAlchemy.
 
+**GitHub topics:** `python`, `rag`, `generative-ai`, `gemini`, `langchain`, `faiss`, `fastapi`, `streamlit`, `postgresql`
+
+## Screenshots
+
+### Chat interface
+
+![AI customer support chatbot interface](screenshots/chatbot-home.png)
+
+### Conversation history
+
+![Conversation history and multiple chats](screenshots/msgconv.png)
+
+### RAG response
+
+![Customer support answer generated from the FAQ](screenshots/chatbot-response.png)
+
 ## Features
 
 - Persistent conversations and chat history
@@ -24,9 +40,10 @@ app/
 data/
   company_faq.txt     Source FAQ knowledge base
 frontend.py           Streamlit entrypoint wrapper
-api.py                Development API entrypoint
 requirements.txt      Python dependencies
 ```
+
+The primary application entrypoints are `app/api.py` and `app/streamlit_app.py`. `frontend.py` is kept as a convenience wrapper for running the Streamlit interface.
 
 ## Setup
 
@@ -65,6 +82,22 @@ python -m streamlit run app\streamlit_app.py
 ```
 
 Open `http://127.0.0.1:8501`.
+
+## Verify the setup
+
+Check the API health endpoint:
+
+```powershell
+curl.exe http://127.0.0.1:8000/
+```
+
+Check Streamlit:
+
+```text
+http://127.0.0.1:8501/_stcore/health
+```
+
+For a complete test, start both services, create a new chat, ask a FAQ question, switch conversations, and delete a conversation.
 
 ## Database
 
