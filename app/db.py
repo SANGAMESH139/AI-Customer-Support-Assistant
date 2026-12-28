@@ -11,7 +11,10 @@ load_dotenv()
 DATABASE_URL = os.getenv("DATABASE_URL")
 
 if not DATABASE_URL:
-    DATABASE_URL = "sqlite:///./customer_support.db"
+    if os.getenv("VERCEL"):
+        DATABASE_URL = "sqlite:////tmp/customer_support.db"
+    else:
+        DATABASE_URL = "sqlite:///./customer_support.db"
 
 engine = create_engine(DATABASE_URL, pool_pre_ping=True)
 
@@ -20,7 +23,10 @@ if DATABASE_URL.startswith("postgresql"):
         with engine.connect():
             pass
     except SQLAlchemyError:
-        DATABASE_URL = "sqlite:///./customer_support.db"
+        if os.getenv("VERCEL"):
+            DATABASE_URL = "sqlite:////tmp/customer_support.db"
+        else:
+            DATABASE_URL = "sqlite:///./customer_support.db"
         engine = create_engine(DATABASE_URL, pool_pre_ping=True)
 
 SessionLocal = sessionmaker(
