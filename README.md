@@ -12,7 +12,7 @@ A RAG-powered customer support chatbot built with Streamlit, FastAPI, LangChain,
 
 ### Conversation history
 
-![Conversation history and multiple chats](screenshots/msgconv.png)
+![Conversation history and multiple chats](screenshots/conversation-history.png)
 
 ### RAG response
 
