@@ -1,0 +1,12 @@
+venv/
+.venv/
+.env
+.git/
+.github/
+.agents/
+.claude/
+.vscode/
+screenshots/
+__pycache__/
+*.pyc
+frontend.py
