@@ -12,6 +12,21 @@ API_BASE_URL = st.secrets.get(
     os.getenv("CHAT_API_URL", "http://127.0.0.1:8000"),
 ).rstrip("/")
 
+if API_BASE_URL.startswith(("http://127.0.0.1", "http://localhost")):
+    st.error(
+        "The chatbot backend is not configured.",
+        icon=":material/cloud_off:",
+    )
+    st.info(
+        "Set CHAT_API_URL in Streamlit Cloud Settings > Secrets.",
+        icon=":material/settings:",
+    )
+    st.code(
+        'CHAT_API_URL = "https://ai-customer-support-assistant-pi.vercel.app"',
+        language="toml",
+    )
+    st.stop()
+
 st.set_page_config(
     page_title="AI Customer Support",
     page_icon=":material/support_agent:",
