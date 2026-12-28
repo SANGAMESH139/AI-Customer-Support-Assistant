@@ -7,7 +7,10 @@ from dotenv import load_dotenv
 
 load_dotenv()
 
-API_BASE_URL = os.getenv("CHAT_API_URL", "http://127.0.0.1:8000").rstrip("/")
+API_BASE_URL = st.secrets.get(
+    "CHAT_API_URL",
+    os.getenv("CHAT_API_URL", "http://127.0.0.1:8000"),
+).rstrip("/")
 
 st.set_page_config(
     page_title="AI Customer Support",

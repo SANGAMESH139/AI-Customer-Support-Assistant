@@ -103,6 +103,32 @@ For a complete test, start both services, create a new chat, ask a FAQ question,
 
 The app uses PostgreSQL when `DATABASE_URL` contains a reachable PostgreSQL database. If no database URL is configured or PostgreSQL is unavailable, it automatically falls back to local SQLite storage.
 
+## Deploy
+
+### Deploy the FastAPI backend to Vercel
+
+1. Import the GitHub repository in Vercel.
+2. Leave the framework preset as FastAPI.
+3. Add these project environment variables:
+   - `GOOGLE_API_KEY`: your Gemini API key
+   - `GEMINI_MODEL`: `gemini-2.5-flash`
+   - `DATABASE_URL`: a cloud PostgreSQL connection URL
+4. Deploy and copy the generated Vercel URL.
+
+Do not use SQLite as the persistent database in Vercel. Vercel functions are ephemeral, so chat history will not remain reliable unless `DATABASE_URL` points to an external PostgreSQL provider such as Neon or Supabase.
+
+### Deploy the Streamlit frontend to Streamlit Community Cloud
+
+1. Open Streamlit Community Cloud and deploy this repository.
+2. Set the main file as `app/streamlit_app.py`.
+3. Add an app secret named `CHAT_API_URL` with the deployed Vercel backend URL.
+
+The Streamlit Cloud secret format is:
+
+```toml
+CHAT_API_URL = "https://your-project.vercel.app"
+```
+
 ## Security
 
 Never commit `.env` or API keys. A real API key must be stored locally or supplied through deployment secrets.

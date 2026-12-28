@@ -26,7 +26,10 @@ __pycache__/
 *.sqlite3
 
 # Generated or downloaded assets
-vectorstore/
+vectorstore/*
+!vectorstore/faiss_index/
+!vectorstore/faiss_index/index.faiss
+!vectorstore/faiss_index/index.pkl
 data/__pycache__/
 
 # Secrets and certificates
